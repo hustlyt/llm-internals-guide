@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-22",
+ "updated": "2026-11-27",
  "categories": [
   {
    "id": "courses",
@@ -58,10 +58,10 @@
    "pick": true,
    "added": "2026-11-15",
    "score": 10,
-   "stars": 108669,
-   "pushed_at": "2026-11-09",
+   "stars": 109101,
+   "pushed_at": "2026-11-26",
    "status": "ok",
-   "last_checked": "2026-11-20",
+   "last_checked": "2026-11-27",
    "note": ""
   },
   {
@@ -78,10 +78,10 @@
    "pick": true,
    "added": "2026-11-15",
    "score": 9,
-   "stars": 85162,
+   "stars": 85271,
    "pushed_at": "2026-02-05",
    "status": "ok",
-   "last_checked": "2026-11-20",
+   "last_checked": "2026-11-27",
    "note": ""
   },
   {
@@ -103,11 +103,11 @@
    "pick": true,
    "added": "2026-11-15",
    "score": 10,
-   "stars": 25856,
+   "stars": 26030,
    "pushed_at": "2024-08-18",
    "status": "ok",
    "evergreen": true,
-   "last_checked": "2026-11-20",
+   "last_checked": "2026-11-27",
    "note": ""
   },
   {
@@ -129,10 +129,10 @@
    "pick": false,
    "added": "2026-11-15",
    "score": 8,
-   "stars": 123866,
-   "pushed_at": "2026-11-19",
+   "stars": 124345,
+   "pushed_at": "2026-11-26",
    "status": "ok",
-   "last_checked": "2026-11-20",
+   "last_checked": "2026-11-27",
    "note": ""
   },
   {
@@ -154,11 +154,11 @@
    "pick": false,
    "added": "2026-11-15",
    "score": 10,
-   "stars": 5657,
+   "stars": 5668,
    "pushed_at": "2024-08-13",
    "status": "ok",
    "evergreen": true,
-   "last_checked": "2026-11-20",
+   "last_checked": "2026-11-27",
    "note": ""
   },
   {
@@ -175,11 +175,11 @@
    "pick": false,
    "added": "2026-11-15",
    "score": 9,
-   "stars": 64933,
+   "stars": 65114,
    "pushed_at": "2025-11-12",
    "status": "ok",
    "evergreen": true,
-   "last_checked": "2026-11-20",
+   "last_checked": "2026-11-27",
    "note": "作者已停止维护，新的端到端工程参见 nanochat。"
   },
   {
@@ -196,11 +196,11 @@
    "pick": false,
    "added": "2026-11-15",
    "score": 9,
-   "stars": 25038,
+   "stars": 25062,
    "pushed_at": "2024-08-15",
    "status": "ok",
    "evergreen": true,
-   "last_checked": "2026-11-20",
+   "last_checked": "2026-11-27",
    "note": ""
   },
   {
@@ -222,11 +222,11 @@
    "pick": false,
    "added": "2026-11-15",
    "score": 9,
-   "stars": 7606,
+   "stars": 7611,
    "pushed_at": "2024-04-07",
    "status": "ok",
    "evergreen": true,
-   "last_checked": "2026-11-20",
+   "last_checked": "2026-11-27",
    "note": ""
   },
   {
@@ -243,10 +243,10 @@
    "pick": false,
    "added": "2026-11-15",
    "score": 8,
-   "stars": 1361,
+   "stars": 1360,
    "pushed_at": "2026-01-29",
    "status": "ok",
-   "last_checked": "2026-11-20",
+   "last_checked": "2026-11-27",
    "note": ""
   },
   {
@@ -268,10 +268,10 @@
    "pick": false,
    "added": "2026-11-15",
    "score": 8,
-   "stars": 9196,
+   "stars": 9222,
    "pushed_at": "2026-06-06",
    "status": "ok",
-   "last_checked": "2026-11-20",
+   "last_checked": "2026-11-27",
    "note": ""
   },
   {
@@ -288,10 +288,10 @@
    "pick": true,
    "added": "2026-11-15",
    "score": 9,
-   "stars": 32831,
+   "stars": 32872,
    "pushed_at": "2026-11-17",
    "status": "ok",
-   "last_checked": "2026-11-20",
+   "last_checked": "2026-11-27",
    "note": ""
   },
   {
@@ -313,10 +313,10 @@
    "pick": false,
    "added": "2026-11-15",
    "score": 8,
-   "stars": 14320,
-   "pushed_at": "2026-08-27",
+   "stars": 14352,
+   "pushed_at": "2026-11-25",
    "status": "ok",
-   "last_checked": "2026-11-20",
+   "last_checked": "2026-11-27",
    "note": ""
   },
   {
@@ -336,7 +336,7 @@
    "stars": 356,
    "pushed_at": "2024-04-03",
    "status": "stale",
-   "last_checked": "2026-11-20",
+   "last_checked": "2026-11-27",
    "note": "译本最后更新于 2024 年 4 月，适合阅读基础章节；近期课程内容请参照英文原版。"
   },
   {
@@ -358,10 +358,10 @@
    "pick": false,
    "added": "2026-11-15",
    "score": 9,
-   "stars": 4374,
+   "stars": 4389,
    "pushed_at": "2026-11-17",
    "status": "ok",
-   "last_checked": "2026-11-20",
+   "last_checked": "2026-11-27",
    "note": ""
   },
   {
@@ -383,10 +383,10 @@
    "pick": false,
    "added": "2026-11-15",
    "score": 9,
-   "stars": 6796,
+   "stars": 6809,
    "pushed_at": "2026-11-17",
    "status": "ok",
-   "last_checked": "2026-11-20",
+   "last_checked": "2026-11-27",
    "note": ""
   },
   {
@@ -403,10 +403,10 @@
    "pick": false,
    "added": "2026-11-15",
    "score": 8,
-   "stars": 18596,
+   "stars": 18600,
    "pushed_at": "2026-05-19",
    "status": "ok",
-   "last_checked": "2026-11-20",
+   "last_checked": "2026-11-27",
    "note": ""
   },
   {
@@ -428,10 +428,10 @@
    "pick": false,
    "added": "2026-11-15",
    "score": 7,
-   "stars": 365,
+   "stars": 369,
    "pushed_at": "2026-08-09",
    "status": "ok",
-   "last_checked": "2026-11-20",
+   "last_checked": "2026-11-27",
    "note": "Udemy 课程本身需要付费，GitHub 配套代码免费"
   },
   {
@@ -448,10 +448,10 @@
    "pick": false,
    "added": "2026-11-15",
    "score": 7,
-   "stars": 722,
+   "stars": 730,
    "pushed_at": "2026-07-21",
    "status": "ok",
-   "last_checked": "2026-11-20",
+   "last_checked": "2026-11-27",
    "note": ""
   },
   {
@@ -469,9 +469,9 @@
    "added": "2026-11-15",
    "score": 8,
    "stars": 191,
-   "pushed_at": "2026-11-13",
+   "pushed_at": "2026-11-26",
    "status": "ok",
-   "last_checked": "2026-11-20",
+   "last_checked": "2026-11-27",
    "note": ""
   },
   {
@@ -493,10 +493,10 @@
    "pick": false,
    "added": "2026-11-15",
    "score": 7,
-   "stars": 5861,
-   "pushed_at": "2026-11-19",
+   "stars": 5879,
+   "pushed_at": "2026-11-25",
    "status": "ok",
-   "last_checked": "2026-11-20",
+   "last_checked": "2026-11-27",
    "note": ""
   },
   {
@@ -512,7 +512,7 @@
    "added": "2026-11-15",
    "score": 8,
    "status": "ok",
-   "last_checked": "2026-11-20",
+   "last_checked": "2026-11-27",
    "note": ""
   },
   {
@@ -529,10 +529,10 @@
    "pick": false,
    "added": "2026-11-15",
    "score": 9,
-   "stars": 66866,
-   "pushed_at": "2026-11-18",
+   "stars": 71644,
+   "pushed_at": "2026-11-26",
    "status": "ok",
-   "last_checked": "2026-11-20",
+   "last_checked": "2026-11-27",
    "note": ""
   },
   {
@@ -549,10 +549,10 @@
    "pick": false,
    "added": "2026-11-15",
    "score": 9,
-   "stars": 12204,
-   "pushed_at": "2026-11-19",
+   "stars": 12222,
+   "pushed_at": "2026-11-24",
    "status": "ok",
-   "last_checked": "2026-11-20",
+   "last_checked": "2026-11-27",
    "note": ""
   },
   {
@@ -574,10 +574,10 @@
    "pick": false,
    "added": "2026-11-19",
    "score": 9,
-   "stars": 5789,
-   "pushed_at": "2026-11-16",
+   "stars": 5815,
+   "pushed_at": "2026-11-26",
    "status": "ok",
-   "last_checked": "2026-11-20",
+   "last_checked": "2026-11-27",
    "note": "进阶项目；需 Apple silicon，官方测试仅支持 MLX"
   },
   {
@@ -602,7 +602,7 @@
    "stars": null,
    "pushed_at": null,
    "status": "ok",
-   "last_checked": "2026-11-20",
+   "last_checked": "2026-11-27",
    "note": "无可运行代码；适合想深入理解 DPO 推导的读者"
   },
   {
@@ -623,7 +623,7 @@
    "stars": null,
    "pushed_at": null,
    "status": "ok",
-   "last_checked": "2026-11-20"
+   "last_checked": "2026-11-27"
   },
   {
    "id": "arxiv-2611-23835",
@@ -643,7 +643,7 @@
    "stars": null,
    "pushed_at": null,
    "status": "ok",
-   "last_checked": "2026-11-20"
+   "last_checked": "2026-11-27"
   },
   {
    "id": "hf-moe-expert-streaming",
@@ -662,7 +662,7 @@
    "stars": null,
    "pushed_at": null,
    "status": "ok",
-   "last_checked": "2026-11-20"
+   "last_checked": "2026-11-27"
   },
   {
    "id": "stanford-msande319",
@@ -681,7 +681,7 @@
    "stars": null,
    "pushed_at": null,
    "status": "ok",
-   "last_checked": "2026-11-20"
+   "last_checked": "2026-11-27"
   },
   {
    "id": "arxiv-2611-01704",
@@ -700,7 +700,7 @@
    "stars": null,
    "pushed_at": null,
    "status": "ok",
-   "last_checked": "2026-11-20"
+   "last_checked": "2026-11-27"
   },
   {
    "id": "arxiv-2611-04382",
@@ -719,7 +719,7 @@
    "stars": null,
    "pushed_at": null,
    "status": "ok",
-   "last_checked": "2026-11-20"
+   "last_checked": "2026-11-27"
   },
   {
    "id": "arxiv-2611-10096",
@@ -738,7 +738,7 @@
    "stars": null,
    "pushed_at": null,
    "status": "ok",
-   "last_checked": "2026-11-20"
+   "last_checked": "2026-11-27"
   },
   {
    "id": "arxiv-2611-10178",
@@ -757,7 +757,7 @@
    "stars": null,
    "pushed_at": null,
    "status": "ok",
-   "last_checked": "2026-11-20"
+   "last_checked": "2026-11-27"
   },
   {
    "id": "arxiv-2611-07605",
@@ -776,7 +776,7 @@
    "stars": null,
    "pushed_at": null,
    "status": "ok",
-   "last_checked": "2026-11-20"
+   "last_checked": "2026-11-27"
   },
   {
    "id": "arxiv-2611-05903",
@@ -795,7 +795,7 @@
    "stars": null,
    "pushed_at": null,
    "status": "ok",
-   "last_checked": "2026-11-20"
+   "last_checked": "2026-11-27"
   },
   {
    "id": "arxiv-2611-23807v1",
@@ -814,7 +814,7 @@
    "stars": null,
    "pushed_at": null,
    "status": "ok",
-   "last_checked": "2026-11-20"
+   "last_checked": "2026-11-27"
   },
   {
    "id": "hf-transformers-mic",
@@ -833,7 +833,7 @@
    "stars": null,
    "pushed_at": null,
    "status": "ok",
-   "last_checked": "2026-11-20"
+   "last_checked": "2026-11-27"
   },
   {
    "id": "dharma-fine-tuning-time",
@@ -852,7 +852,7 @@
    "stars": null,
    "pushed_at": null,
    "status": "ok",
-   "last_checked": "2026-11-20"
+   "last_checked": "2026-11-27"
   },
   {
    "id": "fareedkhan-dev-train-llm-from-scratch",
@@ -868,10 +868,10 @@
    "pick": false,
    "added": "2026-11-20",
    "score": 8,
-   "stars": 13276,
+   "stars": 13323,
    "pushed_at": "2026-11-16",
    "status": "ok",
-   "last_checked": "2026-11-20"
+   "last_checked": "2026-11-27"
   },
   {
    "id": "karpathy-nanochat",
@@ -887,10 +887,10 @@
    "pick": false,
    "added": "2026-11-22",
    "score": 9,
-   "stars": null,
-   "pushed_at": null,
+   "stars": 60924,
+   "pushed_at": "2026-09-07",
    "status": "ok",
-   "last_checked": "2026-11-22",
+   "last_checked": "2026-11-27",
    "note": ""
   },
   {
@@ -910,8 +910,198 @@
    "stars": null,
    "pushed_at": null,
    "status": "ok",
-   "last_checked": "2026-11-22",
+   "last_checked": "2026-11-27",
    "note": ""
+  },
+  {
+   "id": "ggml-amd-benchmark",
+   "title": "Introducing the llama.cpp benchmark dashboard for AMD Ryzen and Radeon",
+   "url": "https://huggingface.co/blog/ggml-org/llamacpp-amd-bench",
+   "category": "inference",
+   "type": "official",
+   "format": "article",
+   "score": 8,
+   "desc": "分别测量提示处理和逐词生成，可按量化格式、上下文长度对照公开的 AMD 硬件实测数据。",
+   "extra_links": [],
+   "lang": "英文",
+   "github": null,
+   "pick": false,
+   "added": "2026-11-27",
+   "stars": null,
+   "pushed_at": null,
+   "status": "ok",
+   "last_checked": "2026-11-27"
+  },
+  {
+   "id": "nvidia-nemotron-parse-training",
+   "title": "Building on Nemotron 3.5 Parse: Open Data, Fine-Tuning, and Faster Inference",
+   "url": "https://huggingface.co/blog/nvidia/building-on-nemotron-35-parse-open-data-fine-tunin",
+   "category": "training",
+   "type": "official",
+   "format": "article",
+   "score": 8,
+   "desc": "以文档解析为例，对照 SFT 与 GRPO 的重复输出，展示推测解码收益如何随并发量变化。",
+   "extra_links": [],
+   "lang": "英文",
+   "github": null,
+   "pick": false,
+   "added": "2026-11-27",
+   "stars": null,
+   "pushed_at": null,
+   "status": "ok",
+   "last_checked": "2026-11-27"
+  },
+  {
+   "id": "mai-rl-infrastructure",
+   "title": "RL infrastructure at Microsoft AI",
+   "url": "https://microsoft.ai/news/rl-infrastructure-at-microsoft-ai/",
+   "category": "training",
+   "type": "official",
+   "format": "article",
+   "score": 9,
+   "desc": "用训练实例解释采样策略滞后，以及如何让采样端与训练端在量化和注意力计算上保持一致。",
+   "extra_links": [],
+   "lang": "英文",
+   "github": null,
+   "pick": false,
+   "added": "2026-11-27",
+   "stars": null,
+   "pushed_at": null,
+   "status": "ok",
+   "last_checked": "2026-11-27"
+  },
+  {
+   "id": "arxiv-2611-20565",
+   "title": "Memory-Efficient Speculative Decoding with Quantized Draft KV Cache",
+   "url": "https://arxiv.org/html/2611.20565v1",
+   "category": "academic",
+   "type": "academic",
+   "format": "paper",
+   "score": 8,
+   "desc": "单独量化草稿模型的 KV Cache，通过精度消融、字节核算和长上下文实验分析省显存的条件。",
+   "extra_links": [],
+   "lang": "英文",
+   "github": null,
+   "pick": false,
+   "added": "2026-11-27",
+   "stars": null,
+   "pushed_at": null,
+   "status": "ok",
+   "last_checked": "2026-11-27"
+  },
+  {
+   "id": "vllm-rl-tpu-v7",
+   "title": "Reinforcement Learning: Optimizing 0.6B Dense Models on TPU v7 via vLLM",
+   "url": "https://vllm.ai/blog/2026-11-12-rl-small-dense-tpu-v7",
+   "category": "training",
+   "type": "official",
+   "format": "article",
+   "score": 9,
+   "desc": "从解码、KV Cache 生命周期到奖励计算，逐步定位小模型在 TPU 上做强化学习的耗时。",
+   "extra_links": [],
+   "lang": "英文",
+   "github": null,
+   "pick": false,
+   "added": "2026-11-27",
+   "stars": null,
+   "pushed_at": null,
+   "status": "ok",
+   "last_checked": "2026-11-27"
+  },
+  {
+   "id": "google-deep-cross-attention",
+   "title": "Supercharging transformer residual connections",
+   "url": "https://www.research.google/blog/supercharging-transformer-residual-connections/",
+   "category": "internals",
+   "type": "official",
+   "format": "article",
+   "score": 8,
+   "desc": "用跨层注意力解释深层 Transformer 如何按词元选择早期层的特征，帮助理解残差连接。",
+   "extra_links": [],
+   "lang": "英文",
+   "github": null,
+   "pick": false,
+   "added": "2026-11-27",
+   "stars": null,
+   "pushed_at": null,
+   "status": "ok",
+   "last_checked": "2026-11-27"
+  },
+  {
+   "id": "arxiv-2611-29104",
+   "title": "When Does Decomposition Help? Empirical Study on Workload-Architecture Affinity in LLM Inference Serving",
+   "url": "https://arxiv.org/abs/2611.29104",
+   "category": "inference",
+   "type": "academic",
+   "format": "paper",
+   "score": 8,
+   "desc": "固定四张 A100，对照副本、张量并行和预填充解码分离，分析请求长度如何改变部署选择。",
+   "extra_links": [],
+   "lang": "英文",
+   "github": null,
+   "pick": false,
+   "added": "2026-11-27",
+   "stars": null,
+   "pushed_at": null,
+   "status": "ok",
+   "last_checked": "2026-11-27"
+  },
+  {
+   "id": "aacl-2026-januspo",
+   "title": "JanusPO: Asymmetric Clip and KL for Entropy-Stable Group Policy Optimization in Tool-Augmented LLM Reasoning",
+   "url": "https://aclanthology.org/2026.aacl-long.200/",
+   "category": "academic",
+   "type": "academic",
+   "format": "paper",
+   "score": 8,
+   "desc": "用非对称裁剪与 KL 约束分析工具推理训练中的熵坍塌，并比较多轮奖励分配方案。",
+   "extra_links": [],
+   "lang": "英文",
+   "github": null,
+   "pick": false,
+   "added": "2026-11-27",
+   "stars": null,
+   "pushed_at": null,
+   "status": "ok",
+   "last_checked": "2026-11-27"
+  },
+  {
+   "id": "arxiv-2611-17398",
+   "title": "Alignment with Reflect-Reasoning: Learning How To Follow Principles",
+   "url": "https://arxiv.org/abs/2611.17398",
+   "category": "academic",
+   "type": "academic",
+   "format": "paper",
+   "score": 7,
+   "desc": "对比显式提示与反思训练，检验模型能否把训练中学到的原则迁移到新领域。",
+   "extra_links": [],
+   "lang": "英文",
+   "github": null,
+   "pick": false,
+   "added": "2026-11-27",
+   "stars": null,
+   "pushed_at": null,
+   "status": "ok",
+   "last_checked": "2026-11-27"
+  },
+  {
+   "id": "arxiv-2611-22210",
+   "title": "Sample-efficient Personalization of Large Language Model Alignment with Multidimensional User Preference Data",
+   "url": "https://arxiv.org/abs/2611.22210",
+   "category": "academic",
+   "type": "academic",
+   "format": "paper",
+   "score": 8,
+   "desc": "用多维偏好筛选值得标注的回答对，结合理论与实验解释个性化 DPO 的样本效率。",
+   "extra_links": [],
+   "lang": "英文",
+   "github": null,
+   "pick": false,
+   "added": "2026-11-27",
+   "stars": null,
+   "pushed_at": null,
+   "status": "ok",
+   "last_checked": "2026-11-27"
   }
  ]
 }

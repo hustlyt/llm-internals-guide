@@ -1,5 +1,30 @@
 [
  {
+  "date": "2026-11-27",
+  "summary": "补充跨层注意力、偏好对齐和推理基准资料；复核原有 41 条链接，保留中文译本的维护日期提示。",
+  "stats": {
+   "候选": 23,
+   "审核": 13,
+   "新增": 10,
+   "移除": 0
+  },
+  "added": [
+   "ggml-amd-benchmark",
+   "nvidia-nemotron-parse-training",
+   "mai-rl-infrastructure",
+   "arxiv-2611-20565",
+   "vllm-rl-tpu-v7",
+   "google-deep-cross-attention",
+   "arxiv-2611-29104",
+   "aacl-2026-januspo",
+   "arxiv-2611-17398",
+   "arxiv-2611-22210"
+  ],
+  "changed": [],
+  "removed": [],
+  "guide_changes": []
+ },
+ {
   "date": "2026-11-22",
   "summary": "纠正主教材章节、KV Cache 与预训练练习，加入 nanochat 和 vLLM 可对照的推理测试材料。",
   "stats": {
