@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-27",
+ "updated": "2026-11-30",
  "categories": [
   {
    "id": "courses",
@@ -1102,6 +1102,39 @@
    "pushed_at": null,
    "status": "ok",
    "last_checked": "2026-11-27"
+  },
+  {
+   "id": "learn-inference",
+   "title": "Learn Inference",
+   "url": "https://learn-inference.com/",
+   "extra_links": [
+    {
+     "label": "延迟与吞吐",
+     "url": "https://learn-inference.com/chapters/prerequisites/latency-throughput"
+    },
+    {
+     "label": "性能基准与负载测试",
+     "url": "https://learn-inference.com/chapters/software/benchmarking"
+    },
+    {
+     "label": "原著（Baseten Books）",
+     "url": "https://www.baseten.co/inference-engineering/"
+    }
+   ],
+   "category": "inference",
+   "type": "community",
+   "format": "course",
+   "lang": "英文",
+   "github": null,
+   "desc": "用浏览器模拟器讲解推理延迟、KV Cache 显存预算、量化与生产部署。",
+   "note": "P5 选读。《Inference Engineering》的独立互动伴读。模拟器使用示例数据，可配合 vLLM 压测理解实际负载下的指标。",
+   "pick": false,
+   "added": "2026-11-30",
+   "score": 7,
+   "stars": null,
+   "pushed_at": null,
+   "status": "ok",
+   "last_checked": "2026-11-30"
   }
  ]
 }

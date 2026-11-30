@@ -8,4 +8,5 @@
   <li><a href="https://arxiv.org/abs/2205.14135">FlashAttention 论文</a>与<a href="https://github.com/dao-ailab/flash-attention">官方实现</a>：理解分块与在线 softmax 如何减少 HBM 读写，并用数值容差比较参考输出。</li>
   <li><a href="https://github.com/datawhalechina/self-llm">self-llm</a> 量化部分：用 bitsandbytes / llama.cpp 做 INT4/INT8 量化部署的实战脚本</li>
   <li><a href="https://skyzh.github.io/tiny-llm/">Tiny-LLM</a> 进阶项目：用 MLX 为 Qwen3 实现推理、算子优化与连续批处理；约四周，需 Apple silicon</li>
+  <li><a href="https://learn-inference.com/">Learn Inference</a>：先在 <a href="https://learn-inference.com/chapters/prerequisites/latency-throughput">§1.4 延迟与吞吐</a>里分别调节首 token 延迟（TTFT）和单请求输出速率，观察它们怎样影响流式输出。再读 <a href="https://learn-inference.com/chapters/software/benchmarking">§4.5 性能基准与负载测试</a>，回到必做的 vLLM 压测，对照不同并发下的延迟与总吞吐。</li>
 </ul>
