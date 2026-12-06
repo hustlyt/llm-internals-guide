@@ -136,8 +136,18 @@ li.del{color:var(--muted);text-decoration:line-through}
   <li><a href="https://nlp.seas.harvard.edu/annotated-transformer/">The Annotated Transformer</a>（harvardnlp）：论文《Attention is All You Need》逐行注释，读完第 1–4 章后对照看</li>
   <li><a href="https://github.com/poloclub/transformer-explainer">Transformer Explainer</a> Demo：在线交互式可视化，用真实 GPT-2 权重展示每层的数值流动</li>
   <li><a href="https://github.com/karpathy/minGPT">karpathy/minGPT</a>：350 行的 GPT 实现，代码风格与 nanoGPT 不同，对比阅读有收获</li>
-</ul><div class="goal big">✔ 学完应做出：不看参考代码，用 PyTorch 手写一个能跑通的最小 Transformer（Encoder 或 Decoder 取一），在 toy 任务上收敛。</div><nav class="pn"><a href="phase-p0.html">← P0 数学与神经网络前置</a><a href="phase-p2.html">P2 位置编码与 KV Cache →</a></nav></article></div>
-<footer>最近更新：2026-11-30 · 每周一自动检索新资料、核对链接、审核后发布 ·
+  <li><strong>动手：Transformer by Hand（15 分钟，无需 GPU）</strong>
+    <p>先打开 Tom Yeh 的<a href="https://github.com/ImagineAILab/ai-by-hand-excel/blob/main/advanced/Transformer.xlsx">公开简版工作簿</a>，看懂分数、权重和加权求和三步；有余力再读<a href="https://github.com/ImagineAILab/ai-by-hand-excel/blob/main/advanced/Transformer-Full-Stack.xlsx">完整工作簿</a>。下面用三个自设 token 做单头自测，不必重做整张表。</p>
+    <p>令第二个 token 的 Q = [1, 1]，三个 K 分别为 [1, 0]、[0, 1]、[1, 1]，V 分别为 [2, 0]、[0, 2]、[4, 4]。算 <code>QKᵀ/√2</code>，对第三列在 softmax 前施加 causal mask，再求加权 V。最后用 PyTorch 的矩阵乘法、<code>masked_fill</code> 和 <code>softmax</code> 核对。</p>
+    <details><summary>参考结果</summary><p>缩放后分数为 [1/√2, 1/√2, √2]。第三列置为 −∞ 后，权重为 [0.5, 0.5, 0]，输出为 [1, 1]。去掉 mask 后第三个 token 权重大于 0，输出随之改变。</p></details>
+  </li>
+  <li><strong>手写 GPT 后：理解现代 Transformer 的两处变化</strong>
+    <p><a href="https://outcomeschool.com/blog/grouped-query-attention">GQA</a>：比较 MHA、MQA 和 GQA，找出 <code>num_attention_heads</code> 与 <code>num_key_value_heads</code> 分别控制什么。自测：32 个 Q 头、8 个 KV 头时，每 4 个 Q 头共享一组 K/V；在头维度、层数、序列长度和精度相同时，KV 张量占用是同规格 MHA 的 1/4，不代表推理快 4 倍。速度和质量以具体实现、负载和评测为准，可对照 <a href="https://arxiv.org/abs/2305.13245">GQA 论文</a>。</p>
+    <p><a href="https://outcomeschool.com/blog/math-behind-rope-rotary-position-embedding">RoPE</a>：从二维旋转开始，画出旋转发生在 Q、K 上的位置，再对比 GPT 的绝对位置嵌入。自测：在固定 Q/K 向量与旋转频率下，把两个位置一起右移一格，验证旋转后的点积不变。接着去 <a href="phase-p2.html">P2</a> 看真实实现怎样处理解码的位置下标与缓存。</p>
+  </li>
+</ul>
+<div class="goal big">✔ 学完应做出：不看参考代码，用 PyTorch 手写一个能跑通的最小 Transformer（Encoder 或 Decoder 取一），在 toy 任务上收敛。</div><nav class="pn"><a href="phase-p0.html">← P0 数学与神经网络前置</a><a href="phase-p2.html">P2 位置编码与 KV Cache →</a></nav></article></div>
+<footer>最近更新：2026-12-06 · 每周一自动检索新资料、核对链接、审核后发布 ·
 <a href="changelog.html">更新日志</a> · <a href="feed.xml">RSS</a> · <a href="https://github.com/hustlyt/llm-internals-guide">源码与数据</a></footer>
 </div>
 </body></html>

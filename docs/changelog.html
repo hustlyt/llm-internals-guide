@@ -126,10 +126,30 @@ li.del{color:var(--muted);text-decoration:line-through}
 <body><div class="topbar"><div class="wrap-top"><a class="brand" href="index.html">LLM 原理指南</a>
 <nav><a href="index.html">首页</a><a href="path.html">学习路线</a><a href="resources.html">资料库</a><a href="tools.html">工具</a><a href="capstone.html">毕业项目</a><a href="tips.html">学习建议</a><a href="changelog.html" class=on>更新日志</a></nav></div></div>
 <div class="wrap">
-<header class="pagehead"><h1>更新日志</h1><p class="lead">每周一自动检索 GitHub、官方博客、技术社区、arXiv，经质量审核后收录。也可以 <a href="feed.xml">订阅 RSS</a>。</p></header><article class="log" id="v2026-11-30">
+<header class="pagehead"><h1>更新日志</h1><p class="lead">每周一自动检索 GitHub、官方博客、技术社区、arXiv，经质量审核后收录。也可以 <a href="feed.xml">订阅 RSS</a>。</p></header><article class="log" id="v2026-12-06">
+<header><time>2026-12-06</time><h3>收录 MLU-Explain 交互图解，补充 P0 神经网络与 P3 数据划分、双重下降选读。</h3>
+<p class="note">审核 1 · 新增 1 · 移除 0</p></header>
+<h4>新增 1</h4><ul><li class="add"><a href="https://mlu-explain.github.io/">Amazon MLU-Explain · 机器学习交互图解</a> — Amazon Machine Learning University 的交互式短文。配合 P0 神经网络和 P3 数据划分、双重下降选读；不替代课程的手写和训练实验。</li></ul><h4>教程正文</h4><ul><li>保留必做路线；增加 micrograd 前的计算图热身、重叠文本窗口防泄漏自测，以及固定数据观察训练与测试误差的练习。</li></ul></article>
+<article class="log" id="v2026-12-05-2">
+<header><time>2026-12-05</time><h3>P0 收录《深度学习》中文版，增加按卡点选择章节的阅读指引。</h3>
+<p class="note">审核 1 · 新增 1 · 移除 0</p></header>
+<h4>新增 1</h4><ul><li class="add"><a href="https://github.com/exacity/deeplearningbook-chinese">《深度学习》中文版（Goodfellow 等）</a> — 经典教材中文译本，按需查阅线性代数、信息论、反向传播和训练优化。</li></ul><h4>教程正文</h4><ul><li>P0 增加矩阵乘法、交叉熵、反向传播与训练优化的按需阅读路径；保留原必做路线。</li></ul></article>
+<article class="log" id="v2026-12-05">
+<header><time>2026-12-05</time><h3>P3 补充中文版手写 GPT 教程与中文 BPE 对比练习。</h3>
+<p class="note">审核 1 · 新增 1 · 移除 0</p></header>
+<h4>新增 1</h4><ul><li class="add"><a href="https://github.com/l0K1ngg/how-to-train-your-gpt-zh">从零训练你的 GPT（中文版）</a> — 中文注释串起 GPT 实现与训练，附中文语料的字节级 BPE 对比。</li></ul><h4>教程正文</h4><ul><li>P3 增加 CPU 分词对照：先分训练与留出集，再比较中文切分密度、词表与共享嵌入参数。</li></ul></article>
+<article class="log" id="v2026-12-04">
+<header><time>2026-12-04</time><h3>补充 Transformer 手算练习、GQA 与 RoPE 选读，以及 nano-vLLM 的推理源码导读。</h3>
+<p class="note">审核 5 · 新增 3 · 移除 0</p></header>
+<h4>新增 3</h4><ul><li class="add"><a href="https://github.com/amitshekhariitbhu/transformers-explained">Transformers Explained</a> — 按机制组织的 Transformer 文章索引，覆盖注意力、位置编码和模型变体。</li><li class="add"><a href="https://github.com/ImagineAILab/ai-by-hand-excel#advanced">Transformer by Hand（公开工作簿）</a> — Tom Yeh 的 Excel 工作簿，可逐格观察 Transformer 计算。</li><li class="add"><a href="https://junupark.xyz/mlsys-notes/notes-inference-engine-inside-nano-vllm.html">Inside nano-vLLM</a> — 沿源码调用链梳理推理调度、KV 块映射、前缀复用和抢占。</li></ul><h4>教程正文</h4><ul><li>P1 增加公开 Transformer 工作簿、因果遮罩自测和 GQA/RoPE 选读，衔接 P2 的位置与缓存实现。</li><li>P5 增加固定源码版本的引擎调用链，以及前缀块复用与抢占自测。</li></ul></article>
+<article class="log" id="v2026-11-30">
 <header><time>2026-11-30</time><h3>P5 选读新增 Learn Inference，用交互模拟串起延迟指标与 vLLM 压测。</h3>
 <p class="note">候选 1 · 审核 1 · 新增 1 · 移除 0</p></header>
 <h4>新增 1</h4><ul><li class="add"><a href="https://learn-inference.com/">Learn Inference</a> — 用浏览器模拟器讲解推理延迟、KV Cache 显存预算、量化与生产部署。</li></ul><h4>教程正文</h4><ul><li>P5 增加流式延迟模拟与负载测试的阅读顺序，并引导读者用现有 vLLM 实验对照并发、延迟和吞吐。</li></ul></article>
+<article class="log" id="v2026-11-28">
+<header><time>2026-11-28</time><h3>P6 选修专题新增循环 Transformer，用可复现的小模型实验区分推理深度与参数存储。</h3>
+<p class="note">候选 1 · 审核 1 · 新增 1 · 移除 0</p></header>
+<h4>新增 1</h4><ul><li class="add"><a href="https://huggingface.co/spaces/dlouapre/looped-transformers">Looped transformers: thinking twice with the same weights</a> — 讲清 prelude/core/coda 结构，并用百万参数小模型对比循环与深层网络的推理步数和记忆容量。</li></ul><h4>教程正文</h4><ul><li>P6 选修专题增加循环 Transformer 的阅读与动手指引：prelude/core/coda 结构、指针倍增上界、事实记忆对照，以及三种跨遍连接方式对稳定性的影响。</li></ul></article>
 <article class="log" id="v2026-11-27">
 <header><time>2026-11-27</time><h3>补充跨层注意力、偏好对齐和推理基准资料；复核原有 41 条链接，保留中文译本的维护日期提示。</h3>
 <p class="note">候选 23 · 审核 13 · 新增 10 · 移除 0</p></header>
@@ -142,6 +162,10 @@ li.del{color:var(--muted);text-decoration:line-through}
 <header><time>2026-11-20</time><h3>复核 32 个主链接，新增 7 条资料，涵盖 KV 缓存淘汰、推测解码和微调耗时。</h3>
 <p class="note">候选 17 · 审核 10 · 新增 7 · 移除 0</p></header>
 <h4>新增 7</h4><ul><li class="add"><a href="https://arxiv.org/html/2611.10178">The Storage View of KV Cache: Characterizing Cache Behavior Across LLM Workloads</a> — 比较聊天、检索和智能体负载中的 KV 块生命周期与复用，解释缓存分层存储的取舍。</li><li class="add"><a href="https://arxiv.org/html/2611.07605">The Gating Mechanism of KV Cache Eviction</a> — 从注意力权重推导可学习的缓存淘汰门，分析为何稠密注意力的训练目标难以教会模型淘汰。</li><li class="add"><a href="https://arxiv.org/html/2611.05903">EchoKV: Self-Corrective KV Cache Eviction via Iterative Query Feedback</a> — 通过迭代查询反馈修正首轮 KV 筛选，展示长上下文检索中误删信息的代价。</li><li class="add"><a href="https://arxiv.org/html/2611.23807v1">Sightline: Long-Window Speculative Decoding for Fast SVG Generation</a> — 用 SVG 生成实验解释验证窗口和草稿树宽度如何共同限制推测解码的加速效果。</li><li class="add"><a href="https://huggingface.co/blog/transformers-mic">Transformers Model Integration Contracts</a> — 以 UMT5 因果掩码错误为例，说明如何测试注意力实现，防止训练时看到未来词元。</li><li class="add"><a href="https://huggingface.co/blog/Dharma-AI/predicting-fine-tuning-time">Why your fine-tuning job takes longer than the FLOPs say</a> — 用 272 次微调作业解释为何仅凭 FLOPs 会低估耗时，并分析评估、存盘与输入输出开销。</li><li class="add"><a href="https://github.com/FareedKhan-dev/train-llm-from-scratch">Train LLM From Scratch</a> — 提供笔记本电脑可用的 TinyStories 训练路线，从手写字节级 BPE 一直做到生成文本。</li></ul></article>
+<article class="log" id="v2026-11-19-3">
+<header><time>2026-11-19</time><h3>P5 选读新增《AI System Design》，补充推理服务的容量估算与请求路由。</h3>
+<p class="note">候选 1 · 审核 1 · 新增 1 · 移除 0</p></header>
+<h4>新增 1</h4><ul><li class="add"><a href="https://github.com/amitshekhariitbhu/ai-system-design">AI System Design</a> — 从首个 token 延迟和生成吞吐，到 GPU 容量估算、负载均衡与前缀缓存。</li></ul><h4>教程正文</h4><ul><li>P5 选读增加推理延迟指标、GPU 容量估算与负载均衡的阅读指引。</li></ul></article>
 <article class="log" id="v2026-11-19-2">
 <header><time>2026-11-19</time><h3>每周更新：新增高效语言模型课程、MoE 专家卸载实测与五篇推理论文；复核 25 个主链接。</h3>
 <p class="note">候选 20 · 审核 13 · 新增 7 · 移除 0</p></header>
@@ -162,7 +186,7 @@ li.del{color:var(--muted);text-decoration:line-through}
 <header><time>2026-11-15</time><h3>首次发布：20 条精选资料，覆盖 Transformer→KV Cache→微调→推理优化</h3>
 <p class="note">候选 50 · 审核 25 · 新增 20 · 移除 0</p></header>
 <h4>新增 20</h4><ul><li class="add"><a href="https://github.com/rasbt/LLMs-from-scratch">rasbt/LLMs-from-scratch</a> — 7 章，用 PyTorch 实现 GPT、预训练和指令微调。附录 E 讲 LoRA，仓库另有 KV Cache 和 DPO。</li><li class="add"><a href="https://github.com/mlabonne/llm-course">mlabonne/llm-course</a> — LLM 完整路线图：基础→微调→量化→推理优化，配 Colab Notebook，附工具地图</li><li class="add"><a href="https://github.com/karpathy/nn-zero-to-hero">karpathy/nn-zero-to-hero</a> — Karpathy 视频系列：反向传播→MLP→RNN→注意力→GPT，手写 micrograd 到 nanoGPT</li><li class="add"><a href="https://github.com/microsoft/generative-ai-for-beginners">microsoft/generative-ai-for-beginners</a> — 21 课 + 视频：Gen AI 全景入门；LLM 原理、提示词、RAG、微调、负责任 AI</li><li class="add"><a href="https://github.com/karpathy/build-nanogpt">karpathy/build-nanogpt</a> — 视频讲座（2h）：手写 nanoGPT，数据加载→Transformer→训练→复现 GPT-2 (124M)</li><li class="add"><a href="https://github.com/karpathy/nanoGPT">karpathy/nanoGPT</a> — 经典小型 GPT 训练实现，适合拆解数据、训练循环和推理。</li><li class="add"><a href="https://github.com/karpathy/minGPT">karpathy/minGPT</a> — 最小可运行 PyTorch GPT 实现，代码 ~300 行，注释清晰，适合学习架构细节</li><li class="add"><a href="https://github.com/harvardnlp/annotated-transformer">harvardnlp/annotated-transformer</a> — 《Attention is All You Need》逐行注释 PyTorch 实现，哈佛 NLP 组出品，可在线阅读</li><li class="add"><a href="https://github.com/tanishqkumar/beyond-nanogpt">tanishqkumar/beyond-nanogpt</a> — 从小型实现学习 GQA、KV Cache、投机解码及其他深度学习论文中的方法。</li><li class="add"><a href="https://github.com/poloclub/transformer-explainer">poloclub/transformer-explainer</a> — 交互式可视化：每层输入输出实时展示，含 Embedding、Attention、FFN、LayerNorm 动图</li><li class="add"><a href="https://github.com/datawhalechina/self-llm">datawhalechina/self-llm</a> — 开源大模型食用指南：在 Linux 上快速微调（全参/LoRA）和部署国内外主流 LLM/MLLM</li><li class="add"><a href="https://github.com/datawhalechina/llm-universe">datawhalechina/llm-universe</a> — 面向小白的大模型应用开发教程：API 调用、Prompt、RAG、LangChain、部署，可在线阅读</li><li class="add"><a href="https://github.com/friendmine/llm-course-chn">friendmine/llm-course-chn</a> — mlabonne/llm-course 中文翻译版，路线图和说明全部汉化，适合英文基础较弱的读者</li><li class="add"><a href="https://github.com/huggingface/course">huggingface/course</a> — Hugging Face LLM 课程：Transformers、训练和使用分词器、小模型微调及推理。</li><li class="add"><a href="https://github.com/huggingface/smol-course">huggingface/smol-course</a> — HuggingFace 小模型对齐课程：SFT、DPO、合成数据、评估、视觉语言模型微调</li><li class="add"><a href="https://github.com/meta-llama/llama-cookbook">meta-llama/llama-cookbook</a> — LLaMA 官方 recipe：推理、微调（QLoRA/FSDP）、RAG、安全，各场景 Notebook</li><li class="add"><a href="https://github.com/mikexcohen/LLM_course">mikexcohen/LLM_course</a> — Udemy 课程配套代码：从注意力机制到 KV Cache，实验性动手实现，注重「为什么」</li><li class="add"><a href="https://github.com/w3cj/how-llms-work">w3cj/how-llms-work</a> — 交互式 App：逐步展示 LLM 推理全流程——分词→Embedding→Attention→采样→解码</li><li class="add"><a href="https://github.com/NJUDeepEngine/llm-course-lecture">NJUDeepEngine/llm-course-lecture</a> — 南京大学 LLM 课程讲义：Transformer 架构、KV Cache、RLHF、推理优化，含 PPT</li><li class="add"><a href="https://github.com/google-deepmind/gemma">google-deepmind/gemma</a> — Google DeepMind Gemma 开源库：模型权重、推理、微调，代码量小适合学习 Transformer 实现</li></ul><h4>教程正文</h4><ul><li>首次发布学习路线，7 个阶段，10 周</li></ul></article>
-<footer>最近更新：2026-11-30 · 每周一自动检索新资料、核对链接、审核后发布 ·
+<footer>最近更新：2026-12-06 · 每周一自动检索新资料、核对链接、审核后发布 ·
 <a href="changelog.html">更新日志</a> · <a href="feed.xml">RSS</a> · <a href="https://github.com/hustlyt/llm-internals-guide">源码与数据</a></footer>
 </div>
 </body></html>

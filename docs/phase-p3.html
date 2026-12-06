@@ -133,11 +133,52 @@ li.del{color:var(--muted);text-decoration:line-through}
 </ul>
 <h3>选读</h3>
 <ul>
+  <li>训练与评估：<a href="https://mlu-explain.github.io/train-test-validation/">MLU-Explain · 训练集、验证集与测试集</a>。先用猫狗分类的演示分清拟合、调参与最终评估，再迁移到预训练语料。
+    <p><strong>自测：</strong>同一篇文档切出了 10 个训练窗口，窗口之间有重叠。先按文档划分，还是切完再随机分？</p>
+    <details><summary>参考答案</summary><p>先去重或把近重复文档分到同组，再按文档或组划分训练、验证、测试集，最后在各集合内切片。否则相邻窗口可能共享大段文本，验证 loss 会偏乐观。分词器只用训练集拟合；反复比较超参数用验证集，最终报告才用测试集。</p></details>
+  </li>
+  <li>进阶选读：<a href="https://mlu-explain.github.io/double-descent/">MLU-Explain · 双重下降图解</a>。保持训练集和测试集固定，在插值阈值前、附近、之后各选一个模型复杂度，分别记下训练误差和测试误差；先预测哪一段可能出现「训练几乎零误差，但测试最差」，再用图核对。这里演示的是特定玩具设置，不能推出 Transformer 越大就越好。想看推导再读<a href="https://mlu-explain.github.io/double-descent2/">数学解释</a>。</li>
   <li><a href="https://github.com/karpathy/nanochat">karpathy/nanochat</a> 是 nanoGPT 的后续项目。对照 README 的目录，看分词器训练、预训练、评估与聊天推理怎么串起来。</li>
   <li><a href="https://arxiv.org/abs/2203.15556">Chinchilla 论文</a>（Hoffmann 等，2022）：看摘要和图 1–2，理解给定训练算力时模型参数和训练 token 如何共同分配。</li>
+  <li><strong>选做：只跑中文 BPE，不训练 GPT（约 15 分钟）</strong>
+    <p>参考<a href="https://github.com/l0K1ngg/how-to-train-your-gpt-zh/blob/main/chinese/README.md">《从零训练你的 GPT》中文版的中文分词章节</a>。准备 <code>train.txt</code> 和 <code>held_out.txt</code>，每行一段 UTF-8 中文，先按文章分开，不跨文件重复。用少量自写文本可先跑通；稳定比较时再扩大留出集，加入繁简中文、标点和中英混排。只用训练集拟合 8K BPE，再在同一份留出集比较三个分词器。</p>
+    <details><summary>可运行的 CPU 示例</summary>
+      <p>在虚拟环境中安装 <code>tokenizers==0.22.1</code> 和 <code>huggingface-hub</code>，把下面保存为 <code>bpe.py</code> 并运行 <code>python bpe.py</code>。首次需联网下载两个公开的分词器，不下载模型权重。</p>
+      <pre><code>from pathlib import Path
+from tokenizers import Tokenizer, decoders, models, pre_tokenizers, trainers
+
+def lines(name):
+    return [s.strip() for s in Path(name).read_text(encoding="utf-8").splitlines() if s.strip()]
+
+train, held_out = lines("train.txt"), lines("held_out.txt")
+if not train or not held_out or set(train) &amp; set(held_out):
+    raise ValueError("训练集和留出集必须非空，且不能有相同文本")
+
+bpe = Tokenizer(models.BPE())
+bpe.pre_tokenizer = pre_tokenizers.ByteLevel(add_prefix_space=False)
+bpe.decoder = decoders.ByteLevel()
+bpe.train_from_iterator(train, trainers.BpeTrainer(
+    vocab_size=8000, initial_alphabet=pre_tokenizers.ByteLevel.alphabet(),
+    special_tokens=["&lt;|endoftext|&gt;"],
+))
+
+chars = sum(map(len, held_out))
+for name, tok in [
+    ("GPT-2", Tokenizer.from_pretrained("openai-community/gpt2")),
+    ("Qwen2.5", Tokenizer.from_pretrained("Qwen/Qwen2.5-0.5B")),
+    ("中文 BPE", bpe),
+]:
+    count = sum(len(tok.encode(s, add_special_tokens=False).ids) for s in held_out)
+    vocab = tok.get_vocab_size()
+    slots = max(tok.get_vocab().values()) + 1
+    print(f"{name}: {count / chars:.2f} token/字符，词表 {vocab}，"
+          f"按 token ID 分配 {slots} 行，d_model=256 时 {slots * 256:,} 参数")</code></pre>
+    </details>
+    <p>记录每字符 token 数（字符计数含标点）、真实词表大小和嵌入参数量。8K 是训练目标，语料太小未必能填满。若 ID 连续且恰好有 8,000 个词元，嵌入表有 8,000 × 256 = 2,048,000 个参数；与输出层共享权重时不重复计数。不要把原文在中文维基上的比值当成标准答案，也不要用分词密度推断生成质量。</p>
+  </li>
 </ul>
 <div class="goal big">✔ 学完应做出：在 Tiny Shakespeare 上训练一个小 BPE 分词器和一个 GPT，报告语料大小、累计训练 token 数及训练与验证损失。</div><nav class="pn"><a href="phase-p2.html">← P2 位置编码与 KV Cache</a><a href="phase-p4.html">P4 对齐与微调 →</a></nav></article></div>
-<footer>最近更新：2026-11-30 · 每周一自动检索新资料、核对链接、审核后发布 ·
+<footer>最近更新：2026-12-06 · 每周一自动检索新资料、核对链接、审核后发布 ·
 <a href="changelog.html">更新日志</a> · <a href="feed.xml">RSS</a> · <a href="https://github.com/hustlyt/llm-internals-guide">源码与数据</a></footer>
 </div>
 </body></html>

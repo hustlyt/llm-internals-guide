@@ -5,6 +5,16 @@
 </ul>
 <h3>选读</h3>
 <ul>
+  <li>micrograd 前的可选热身：<a href="https://mlu-explain.github.io/neural-networks/">MLU-Explain · 神经网络</a>。顺着图从输入走到输出：对一个神经元，先写出加权求和与偏置，再标出激活函数；读 micrograd 时，把这三步和计算图对应起来。</li>
   <li><a href="https://github.com/microsoft/generative-ai-for-beginners">Microsoft Gen AI for Beginners</a> 第 1–3 课：Gen AI 基本概念和 NLP 历史脉络</li>
   <li>3Blue1Brown 线性代数本质系列（YouTube）——只想补矩阵乘法和特征向量直觉</li>
+  <li><a href="https://exacity.github.io/deeplearningbook-chinese/">Goodfellow 等《深度学习》中文版</a>：按需查阅，不必通读，也不替代 micrograd 和 PyTorch 练习。
+    <ul>
+      <li>张量维度对不上：查<a href="https://exacity.github.io/deeplearningbook-chinese/Chapter2_linear_algebra/">第 2 章 · 线性代数</a>的矩阵乘法。</li>
+      <li>不明白为什么训练用交叉熵：查<a href="https://exacity.github.io/deeplearningbook-chinese/Chapter3_probability_and_information_theory/">第 3 章 · 概率与信息论</a>，先区分熵、交叉熵和 KL 散度。</li>
+      <li>做完 micrograd：查<a href="https://exacity.github.io/deeplearningbook-chinese/Chapter6_deep_feedforward_networks/">第 6 章 · 深度前馈网络</a>的反向传播，把链式法则和代码里的梯度累加对应起来。</li>
+      <li>到 <a href="phase-p3.html">P3</a> 写训练循环时：查<a href="https://exacity.github.io/deeplearningbook-chinese/Chapter8_optimization_for_training_deep_models/">第 8 章 · 深度模型中的优化</a>的 SGD、动量和 Adam。</li>
+    </ul>
+    <p><a href="https://github.com/exacity/deeplearningbook-chinese">译者仓库</a>说明中文 PDF 为早期版本，网页版缺部分图；公式和图表可对照<a href="https://www.deeplearningbook.org/">免费英文原版</a>。本书用于补基础，不作 Transformer 专门教材。</p>
+  </li>
 </ul>

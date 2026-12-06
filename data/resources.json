@@ -1176,6 +1176,216 @@
    "status": "ok",
    "last_checked": "2026-11-30",
    "fail_count": 0
+  },
+  {
+   "id": "amitshekhariitbhu-ai-system-design",
+   "title": "AI System Design",
+   "url": "https://github.com/amitshekhariitbhu/ai-system-design",
+   "extra_links": [],
+   "category": "inference",
+   "type": "community",
+   "format": "repo",
+   "lang": "英文",
+   "github": "amitshekhariitbhu/ai-system-design",
+   "desc": "从首个 token 延迟和生成吞吐，到 GPU 容量估算、负载均衡与前缀缓存。",
+   "note": "P5 选读。容量算例使用假设吞吐，做部署预算时请代入目标模型和硬件的实测值。",
+   "pick": false,
+   "added": "2026-11-19",
+   "score": 8,
+   "stars": 983,
+   "pushed_at": null,
+   "status": "ok",
+   "last_checked": "2026-11-19"
+  },
+  {
+   "id": "hf-looped-transformers",
+   "title": "Looped transformers: thinking twice with the same weights",
+   "url": "https://huggingface.co/spaces/dlouapre/looped-transformers",
+   "extra_links": [
+    {
+     "label": "全文源码（MDX）",
+     "url": "https://huggingface.co/spaces/dlouapre/looped-transformers/raw/main/app/src/content/chapters/post.mdx"
+    }
+   ],
+   "category": "internals",
+   "type": "community",
+   "format": "article",
+   "lang": "英文",
+   "github": null,
+   "desc": "讲清 prelude/core/coda 结构，并用百万参数小模型对比循环与深层网络的推理步数和记忆容量。",
+   "pick": false,
+   "added": "2026-11-28",
+   "score": 9,
+   "stars": null,
+   "pushed_at": null,
+   "status": "ok",
+   "last_checked": "2026-11-28",
+   "note": "文末 loopexp.py 共 305 行，smoke 套件在 CPU 上可跑通；law/facts/varloop 需要 GPU，作者复现约 3.5 GPU 小时。",
+   "fail_count": 0
+  },
+  {
+   "id": "amitshekhariitbhu-transformers-explained",
+   "title": "Transformers Explained",
+   "url": "https://github.com/amitshekhariitbhu/transformers-explained",
+   "extra_links": [
+    {
+     "label": "GQA",
+     "url": "https://outcomeschool.com/blog/grouped-query-attention"
+    },
+    {
+     "label": "RoPE",
+     "url": "https://outcomeschool.com/blog/math-behind-rope-rotary-position-embedding"
+    }
+   ],
+   "category": "internals",
+   "type": "community",
+   "format": "repo",
+   "lang": "英文",
+   "github": "amitshekhariitbhu/transformers-explained",
+   "desc": "按机制组织的 Transformer 文章索引，覆盖注意力、位置编码和模型变体。",
+   "note": "整套只作查阅索引。P1 选读 GQA 与 RoPE，基础仍以手写 GPT 为主。",
+   "pick": false,
+   "added": "2026-12-04",
+   "score": 7,
+   "stars": null,
+   "pushed_at": null,
+   "status": "ok",
+   "last_checked": "2026-12-04"
+  },
+  {
+   "id": "imagineailab-ai-by-hand-excel",
+   "title": "Transformer by Hand（公开工作簿）",
+   "url": "https://github.com/ImagineAILab/ai-by-hand-excel#advanced",
+   "extra_links": [
+    {
+     "label": "简版工作簿",
+     "url": "https://github.com/ImagineAILab/ai-by-hand-excel/blob/main/advanced/Transformer.xlsx"
+    },
+    {
+     "label": "完整工作簿",
+     "url": "https://github.com/ImagineAILab/ai-by-hand-excel/blob/main/advanced/Transformer-Full-Stack.xlsx"
+    }
+   ],
+   "category": "from-scratch",
+   "type": "community",
+   "format": "repo",
+   "lang": "英文",
+   "github": "ImagineAILab/ai-by-hand-excel",
+   "desc": "Tom Yeh 的 Excel 工作簿，可逐格观察 Transformer 计算。",
+   "note": "先读简版，再选看完整工作簿；课程练习不依赖 Pro 页面。",
+   "pick": false,
+   "added": "2026-12-04",
+   "score": 8,
+   "stars": null,
+   "pushed_at": null,
+   "status": "ok",
+   "last_checked": "2026-12-04"
+  },
+  {
+   "id": "junupark-inside-nano-vllm",
+   "title": "Inside nano-vLLM",
+   "url": "https://junupark.xyz/mlsys-notes/notes-inference-engine-inside-nano-vllm.html",
+   "extra_links": [
+    {
+     "label": "固定版本源码",
+     "url": "https://github.com/GeeeekExplorer/nano-vllm/blob/bb823b3e06983d71485a8e1f23715ebd87d98ef8/nanovllm/engine/llm_engine.py"
+    }
+   ],
+   "category": "inference",
+   "type": "community",
+   "format": "article",
+   "lang": "英文",
+   "github": null,
+   "desc": "沿源码调用链梳理推理调度、KV 块映射、前缀复用和抢占。",
+   "note": "P5 的离线源码导读，不替代生产 vLLM 压测。",
+   "pick": false,
+   "added": "2026-12-04",
+   "score": 8,
+   "stars": null,
+   "pushed_at": null,
+   "status": "ok",
+   "last_checked": "2026-12-04"
+  },
+  {
+   "id": "l0k1ngg-how-to-train-your-gpt-zh",
+   "title": "从零训练你的 GPT（中文版）",
+   "url": "https://github.com/l0K1ngg/how-to-train-your-gpt-zh",
+   "extra_links": [
+    {
+     "label": "中文分词与训练",
+     "url": "https://github.com/l0K1ngg/how-to-train-your-gpt-zh/blob/main/chinese/README.md"
+    }
+   ],
+   "category": "from-scratch",
+   "type": "ai",
+   "format": "repo",
+   "lang": "中文",
+   "github": "l0K1ngg/how-to-train-your-gpt-zh",
+   "desc": "中文注释串起 GPT 实现与训练，附中文语料的字节级 BPE 对比。",
+   "note": "基于 AI 辅助的上游教程。推荐 P3 中文分词选做；不替代主修教材，主脚本不实现 KV Cache。",
+   "pick": false,
+   "added": "2026-12-05",
+   "score": 8,
+   "stars": null,
+   "pushed_at": null,
+   "status": "ok",
+   "last_checked": "2026-12-05"
+  },
+  {
+   "id": "exacity-deeplearningbook-chinese",
+   "title": "《深度学习》中文版（Goodfellow 等）",
+   "url": "https://github.com/exacity/deeplearningbook-chinese",
+   "extra_links": [
+    {
+     "label": "中文在线章节",
+     "url": "https://exacity.github.io/deeplearningbook-chinese/"
+    },
+    {
+     "label": "免费英文原版",
+     "url": "https://www.deeplearningbook.org/"
+    }
+   ],
+   "category": "academic",
+   "type": "academic",
+   "format": "book",
+   "lang": "中文",
+   "github": "exacity/deeplearningbook-chinese",
+   "desc": "经典教材中文译本，按需查阅线性代数、信息论、反向传播和训练优化。",
+   "note": "中文 PDF 是早期版，网页版缺部分图片；图表和公式可对照免费英文原版。P0 选读，不替代动手练习。",
+   "pick": false,
+   "added": "2026-12-05",
+   "score": 9,
+   "stars": null,
+   "pushed_at": null,
+   "status": "ok",
+   "last_checked": "2026-12-05",
+   "evergreen": true
+  },
+  {
+   "id": "amazon-mlu-explain",
+   "title": "Amazon MLU-Explain · 机器学习交互图解",
+   "url": "https://mlu-explain.github.io/",
+   "extra_links": [
+    {
+     "label": "神经网络",
+     "url": "https://mlu-explain.github.io/neural-networks/"
+    },
+    {
+     "label": "训练、验证与测试",
+     "url": "https://mlu-explain.github.io/train-test-validation/"
+    },
+    {
+     "label": "双重下降图解",
+     "url": "https://mlu-explain.github.io/double-descent/"
+    }
+   ],
+   "category": "academic",
+   "type": "official",
+   "format": "website",
+   "lang": "英文",
+   "desc": "Amazon Machine Learning University 的交互式短文。配合 P0 神经网络和 P3 数据划分、双重下降选读；不替代课程的手写和训练实验。",
+   "added": "2026-12-06",
+   "evergreen": true
   }
  ]
 }

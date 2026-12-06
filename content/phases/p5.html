@@ -8,5 +8,13 @@
   <li><a href="https://arxiv.org/abs/2205.14135">FlashAttention 论文</a>与<a href="https://github.com/dao-ailab/flash-attention">官方实现</a>：理解分块与在线 softmax 如何减少 HBM 读写，并用数值容差比较参考输出。</li>
   <li><a href="https://github.com/datawhalechina/self-llm">self-llm</a> 量化部分：用 bitsandbytes / llama.cpp 做 INT4/INT8 量化部署的实战脚本</li>
   <li><a href="https://skyzh.github.io/tiny-llm/">Tiny-LLM</a> 进阶项目：用 MLX 为 Qwen3 实现推理、算子优化与连续批处理；约四周，需 Apple silicon</li>
-  <li><a href="https://learn-inference.com/">Learn Inference</a>：先在 <a href="https://learn-inference.com/chapters/prerequisites/latency-throughput">§1.4 延迟与吞吐</a>里分别调节首 token 延迟（TTFT）和单请求输出速率，观察它们怎样影响流式输出。再读 <a href="https://learn-inference.com/chapters/software/benchmarking">§4.5 性能基准与负载测试</a>，回到必做的 vLLM 压测，对照不同并发下的延迟与总吞吐。</li>
+  <li><strong>推理服务的测量与设计</strong>
+    <p><a href="https://learn-inference.com/">Learn Inference</a>：先在 <a href="https://learn-inference.com/chapters/prerequisites/latency-throughput">§1.4 延迟与吞吐</a>里分别调节首 token 延迟（TTFT）和单请求输出速率，观察它们怎样影响流式输出。再读 <a href="https://learn-inference.com/chapters/software/benchmarking">§4.5 性能基准与负载测试</a>，回到必做的 vLLM 压测，对照不同并发下的延迟与总吞吐。</p>
+    <p><a href="https://github.com/amitshekhariitbhu/ai-system-design">AI System Design</a>（推理服务设计）：结合 prefill 和 decode 区分首 token 延迟（TTFT）与首 token 之后的平均输出时间（TPOT）。用满足延迟目标时的实测吞吐和高峰流量估算 GPU 数量，再比较按待处理 token 数和共享前缀分配请求的取舍。</p>
+  </li>
+  <li><strong>源码导读：<a href="https://junupark.xyz/mlsys-notes/notes-inference-engine-inside-nano-vllm.html">Inside nano-vLLM</a>（选做，无需 GPU）</strong>
+    <p>按固定源码版本 <code>bb823b3</code> 追踪 <a href="https://github.com/GeeeekExplorer/nano-vllm/blob/bb823b3e06983d71485a8e1f23715ebd87d98ef8/nanovllm/engine/llm_engine.py"><code>LLMEngine.step()</code></a> → <a href="https://github.com/GeeeekExplorer/nano-vllm/blob/bb823b3e06983d71485a8e1f23715ebd87d98ef8/nanovllm/engine/scheduler.py"><code>schedule()</code></a> → <a href="https://github.com/GeeeekExplorer/nano-vllm/blob/bb823b3e06983d71485a8e1f23715ebd87d98ef8/nanovllm/engine/model_runner.py"><code>run()</code></a> → <code>postprocess()</code>。结合 <a href="https://github.com/GeeeekExplorer/nano-vllm/blob/bb823b3e06983d71485a8e1f23715ebd87d98ef8/nanovllm/engine/block_manager.py"><code>BlockManager</code></a> 区分逻辑块表和 token 的物理写入槽位，追踪完整前缀块的哈希和引用计数。</p>
+    <p>15 分钟纸上练习：假设每块两个 token、池中只有三个物理块。A 的前缀为 [a, b, c, d]，B 为 [a, b, e, f]，且 A 已完成 prefill。画出 B 复用 [a, b] 后两条序列的块表；当 A 的下一步需要新块而池已满，追踪源码中的抢占分支和 B 释放引用后的可用块。</p>
+    <details><summary>参考结果</summary><p>若 A 用块 [0, 1]，B 可用 [0, 2]。块 0 的引用计数为 2；B 释放引用时，块 2 可回收，块 0 仍被 A 持有。这里只手推块分配，不验证 GPU 性能；固定版本的每步调度与<a href="https://docs.vllm.ai/en/stable/configuration/optimization/#chunked-prefill">生产 vLLM 可在同一步混排 prefill 和 decode 的分块策略</a>不同。</p></details>
+  </li>
 </ul>

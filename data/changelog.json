@@ -1,5 +1,76 @@
 [
  {
+  "date": "2026-12-06",
+  "summary": "收录 MLU-Explain 交互图解，补充 P0 神经网络与 P3 数据划分、双重下降选读。",
+  "stats": {
+   "审核": 1,
+   "新增": 1,
+   "移除": 0
+  },
+  "added": [
+   "amazon-mlu-explain"
+  ],
+  "changed": [],
+  "removed": [],
+  "guide_changes": [
+   "保留必做路线；增加 micrograd 前的计算图热身、重叠文本窗口防泄漏自测，以及固定数据观察训练与测试误差的练习。"
+  ]
+ },
+ {
+  "date": "2026-12-05",
+  "summary": "P0 收录《深度学习》中文版，增加按卡点选择章节的阅读指引。",
+  "stats": {
+   "审核": 1,
+   "新增": 1,
+   "移除": 0
+  },
+  "added": [
+   "exacity-deeplearningbook-chinese"
+  ],
+  "changed": [],
+  "removed": [],
+  "guide_changes": [
+   "P0 增加矩阵乘法、交叉熵、反向传播与训练优化的按需阅读路径；保留原必做路线。"
+  ]
+ },
+ {
+  "date": "2026-12-05",
+  "summary": "P3 补充中文版手写 GPT 教程与中文 BPE 对比练习。",
+  "stats": {
+   "审核": 1,
+   "新增": 1,
+   "移除": 0
+  },
+  "added": [
+   "l0k1ngg-how-to-train-your-gpt-zh"
+  ],
+  "changed": [],
+  "removed": [],
+  "guide_changes": [
+   "P3 增加 CPU 分词对照：先分训练与留出集，再比较中文切分密度、词表与共享嵌入参数。"
+  ]
+ },
+ {
+  "date": "2026-12-04",
+  "summary": "补充 Transformer 手算练习、GQA 与 RoPE 选读，以及 nano-vLLM 的推理源码导读。",
+  "stats": {
+   "审核": 5,
+   "新增": 3,
+   "移除": 0
+  },
+  "added": [
+   "amitshekhariitbhu-transformers-explained",
+   "imagineailab-ai-by-hand-excel",
+   "junupark-inside-nano-vllm"
+  ],
+  "changed": [],
+  "removed": [],
+  "guide_changes": [
+   "P1 增加公开 Transformer 工作簿、因果遮罩自测和 GQA/RoPE 选读，衔接 P2 的位置与缓存实现。",
+   "P5 增加固定源码版本的引擎调用链，以及前缀块复用与抢占自测。"
+  ]
+ },
+ {
   "date": "2026-11-30",
   "summary": "P5 选读新增 Learn Inference，用交互模拟串起延迟指标与 vLLM 压测。",
   "stats": {
@@ -15,6 +86,24 @@
   "removed": [],
   "guide_changes": [
    "P5 增加流式延迟模拟与负载测试的阅读顺序，并引导读者用现有 vLLM 实验对照并发、延迟和吞吐。"
+  ]
+ },
+ {
+  "date": "2026-11-28",
+  "summary": "P6 选修专题新增循环 Transformer，用可复现的小模型实验区分推理深度与参数存储。",
+  "stats": {
+   "候选": 1,
+   "审核": 1,
+   "新增": 1,
+   "移除": 0
+  },
+  "added": [
+   "hf-looped-transformers"
+  ],
+  "changed": [],
+  "removed": [],
+  "guide_changes": [
+   "P6 选修专题增加循环 Transformer 的阅读与动手指引：prelude/core/coda 结构、指针倍增上界、事实记忆对照，以及三种跨遍连接方式对稳定性的影响。"
   ]
  },
  {
@@ -105,6 +194,24 @@
   "changed": [],
   "removed": [],
   "guide_changes": []
+ },
+ {
+  "date": "2026-11-19",
+  "summary": "P5 选读新增《AI System Design》，补充推理服务的容量估算与请求路由。",
+  "stats": {
+   "候选": 1,
+   "审核": 1,
+   "新增": 1,
+   "移除": 0
+  },
+  "added": [
+   "amitshekhariitbhu-ai-system-design"
+  ],
+  "changed": [],
+  "removed": [],
+  "guide_changes": [
+   "P5 选读增加推理延迟指标、GPU 容量估算与负载均衡的阅读指引。"
+  ]
  },
  {
   "date": "2026-11-19",
