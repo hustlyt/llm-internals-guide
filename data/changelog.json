@@ -1,4 +1,12 @@
-[
+[{
+  "date": "2026-12-20",
+  "summary": "P5 加入 36 项 LLM 推理工程路线图并重排为阶段学习路径。",
+  "stats": {"新增": 1},
+  "added": ["szw-llm-inference-engineering-roadmap"],
+  "changed": ["p5-inference-engineering-roadmap"],
+  "removed": [],
+  "guide_changes": ["按调度、缓存、解码、量化、并行和生产化分组；增加 TTFT/TPOT 与缓存状态验收题。"]
+ },
  {
   "date": "2026-12-06",
   "summary": "收录 MLU-Explain 交互图解，补充 P0 神经网络与 P3 数据划分、双重下降选读。",

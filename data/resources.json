@@ -1386,6 +1386,27 @@
    "desc": "Amazon Machine Learning University 的交互式短文。配合 P0 神经网络和 P3 数据划分、双重下降选读；不替代课程的手写和训练实验。",
    "added": "2026-12-06",
    "evergreen": true
+  },
+  {
+   "id": "szw-llm-inference-engineering-roadmap",
+   "title": "36 项 LLM 推理工程路线图",
+   "url": "https://x.com/szw666888/status/2134316149366247780",
+   "extra_links": [
+    {"label": "OpenAI · gpt-oss + vLLM", "url": "https://cookbook.openai.com/articles/gpt-oss/run-vllm"},
+    {"label": "Uber · Scaling AI/ML Infrastructure", "url": "https://www.uber.com/blog/scaling-ai-ml-infrastructure-at-uber/"},
+    {"label": "Meta · Scaling LLM Inference", "url": "https://engineering.fb.com/2025/10/17/ai-research/scaling-llm-inference-innovations-tensor-parallelism-context-parallelism-expert-parallelism/"}
+   ],
+   "category": "inference",
+   "type": "community",
+   "format": "article",
+   "lang": "中文",
+   "desc": "按调度、缓存、解码、量化、并行、路由、生产化和本地栈重排的推理工程实践路线，配 TTFT/TPOT 测量契约。",
+   "note": "P5 选读；先完成固定负载基准和 nano-vLLM 源码题，再做多 GPU、Kubernetes 与成本实验。",
+   "added": "2026-12-20",
+   "score": 8,
+   "pick": false,
+   "status": "ok",
+   "last_checked": "2026-12-20"
   }
  ]
 }
