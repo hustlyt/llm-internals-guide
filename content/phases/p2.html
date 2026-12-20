@@ -5,6 +5,67 @@
 </ul>
 <h3>选读</h3>
 <ul>
+  <li id="transformers-lab">
+    <strong>CPU 小实验：用 Hugging Face Transformers 看懂一次文本生成</strong>
+    <p>先用 <code>pipeline()</code> 得到一段续写，再拆开看同一个模型怎样把文本转成 token ID、为下一个 token 打分、把新生成的 ID 转回文本。读 <a href="https://huggingface.co/docs/transformers/quicktour">Transformers 官方快速入门</a>的 Pipeline 和 Pretrained models 两节即可开始。</p>
+    <details><summary>展开安装、代码和自测</summary>
+      <p>先准备 Python 3.11 或更高版本。下面是在 Linux 上安装 CPU 版 PyTorch 和 <code>transformers</code> 的命令，其他环境可查<a href="https://huggingface.co/docs/transformers/en/installation">官方安装指南</a>。</p>
+      <pre style="overflow-x:auto"><code>python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+python -m pip install transformers</code></pre>
+      <p>首次运行需要联网下载公开的 <a href="https://huggingface.co/HuggingFaceTB/SmolLM2-135M">SmolLM2-135M 基座模型</a>和分词器文件。把下面的代码存为 <code>demo.py</code>，运行 <code>python demo.py</code>，让模型接着英文开头续写。</p>
+      <pre style="overflow-x:auto"><code>from transformers import pipeline
+
+generate_text = pipeline(
+    "text-generation", model="HuggingFaceTB/SmolLM2-135M", device=-1
+)
+result = generate_text(
+    "The cat jumped onto the",
+    max_new_tokens=8,
+    do_sample=False,
+    return_full_text=False,
+)
+print(result[0]["generated_text"])</code></pre>
+      <p>下面是可单独运行的拆解版。<code>model(**inputs)</code> 做一次前向计算，最后一个输入位置的 logits 是词表中每个候选词元的分数。<code>generate()</code> 负责循环生成，<code>decode()</code> 把结果转回可读文本。</p>
+      <pre style="overflow-x:auto"><code>import torch
+from transformers import AutoModelForCausalLM, AutoTokenizer
+
+model_id = "HuggingFaceTB/SmolLM2-135M"
+tokenizer = AutoTokenizer.from_pretrained(model_id)
+model = AutoModelForCausalLM.from_pretrained(model_id).eval()
+inputs = tokenizer("The cat jumped onto the", return_tensors="pt")
+prompt_length = inputs["input_ids"].shape[1]
+
+with torch.inference_mode():
+    logits = model(**inputs, use_cache=False).logits
+    first_id = logits[0, -1].argmax().item()
+    output = model.generate(
+        **inputs, max_new_tokens=8, do_sample=False, use_cache=True
+    )
+
+new_ids = output[0, prompt_length:]
+print("输入 token ID：", inputs["input_ids"][0].tolist())
+print("logits 形状：", tuple(logits.shape))
+print("新增 token ID：", new_ids.tolist())
+print("续写：", tokenizer.decode(new_ids, skip_special_tokens=True))
+assert new_ids[0].item() == first_id</code></pre>
+      <p><strong>自测：</strong>保留输入和模型，把 <code>max_new_tokens</code> 改成 1，预测新增多少个 ID，然后运行检查。试着回答：为什么取 <code>logits[0, -1]</code>？把 <code>generate()</code> 里的 <code>use_cache</code> 改成 <code>False</code>，恢复生成 8 个 token，比较两次新增 ID。性能对比留到 <a href="phase-p5.html">P5 推理优化</a>。</p>
+      <details><summary>参考结果</summary><p>本例实测 logits 形状为 <code>(1, 5, 49152)</code>，依次对应批大小、输入 token 数和词表大小。下一个 token 由最后一个输入位置的分数决定，生成上限为 1 时只新增一个 ID。开关缓存都得到相同的 8 个新增 ID。缓存复用前缀的 K、V，关闭缓存时每步会重算前缀。</p></details>
+    </details>
+  </li>
   <li><a href="https://huggingface.co/docs/transformers/en/cache_explanation">Transformers 的 KV Cache 说明</a>：区分 prefill 与 decode。对全注意力，缓存把单步解码的注意力计算量从随当前序列长度的平方增长降为线性增长，缓存本身也随长度线性增长。</li>
   <li><a href="https://github.com/w3cj/how-llms-work">how-llms-work</a>：交互式 App，逐 token 展示 KV Cache 增长过程，对新手直觉建立有帮助</li>
 </ul>
+
+<h3 id="mistral-5-sparse-kv">进阶选读：少读 KV，不等于少存 KV</h3>
+<p>读 Sebastian Raschka 的 <a href="https://sebastianraschka.com/blog/2026/mistral-5-architecture-notes.html">Mistral 5 Architecture Notes</a>，配合 <a href="https://sebastianraschka.com/llm-architecture-gallery/?compare=mistral-5-flash-preview-422b-a24b%2Cmistral-5-nano-preview-95b-a7b">Flash / Nano 并排架构图</a>。两种预览模型把稀疏多查询注意力（MQA）与 Gated DeltaProduct 递归层混合使用：MQA 的查询头共享 K、V 头，索引器再为它们选取至多 2,048 个历史位置；递归层用固定大小的状态概括历史。MQA 的共享头数、查询选中的位置数、实际保留的 KV 是三个不同的量。</p>
+<details><summary>10 分钟无 GPU 自测：8K → 128K，哪项会变？</summary>
+  <p>固定批大小、层数和精度，只比较单层。设 1K = 1,024 token，并假设稀疏 MQA 不淘汰旧 KV。先填两列：单步选取位置数的上限、需要保留的 KV 位置数、递归层的状态大小。再想想：能否只用这三个量预测生成速度？</p>
+  <details><summary>参考答案</summary>
+    <p>选择上限仍是 2,048；保留的 KV 位置从 8,192 增到 131,072，是原来的 16 倍，因为下一步可能选中不同位置；递归状态大小不随序列长度增长，但仍需随每个 token 更新。</p>
+    <p>这是理想化的单层容量题，不是整机显存或吞吐实测：未计入索引器、权重、临时缓冲、批处理等。用 <a href="phase-p5.html#mistral-5-serving">P5 推理部署</a>区分选取成本、KV 驻留和端到端开销。</p>
+  </details>
+</details>
+
+<p id="inference-cp-next" class="note">已理解单卡 KV Cache 后，进阶看 <a href="phase-p5.html#inference-context-parallelism">P5：一个请求怎样在多卡间分摊上下文</a>。注意分摊查询计算、分摊缓存和按请求分组是三回事。</p>

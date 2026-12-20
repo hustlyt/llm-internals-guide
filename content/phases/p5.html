@@ -18,3 +18,65 @@
     <details><summary>参考结果</summary><p>若 A 用块 [0, 1]，B 可用 [0, 2]。块 0 的引用计数为 2；B 释放引用时，块 2 可回收，块 0 仍被 A 持有。这里只手推块分配，不验证 GPU 性能；固定版本的每步调度与<a href="https://docs.vllm.ai/en/stable/configuration/optimization/#chunked-prefill">生产 vLLM 可在同一步混排 prefill 和 decode 的分块策略</a>不同。</p></details>
   </li>
 </ul>
+
+<p id="mistral-5-serving" class="note">长上下文部署前，先做 <a href="phase-p2.html#mistral-5-sparse-kv">P2：稀疏 MQA 与递归状态</a>。再读 <a href="https://recipes.vllm.ai/mistralai/NemoChonk-Flash-422B-A24B-Preview">vLLM 的 Flash Preview 实现说明</a>：若实际压测，固定模型、量化、批量及输出长度，分别看首 token 延迟、逐 token 延迟与峰值显存。不能把稀疏选取上限直接当作缓存容量或加速比。</p>
+
+<h3 id="inference-context-parallelism">进阶选读：推理上下文并行（Context Parallelism）</h3>
+<p><a href="https://vincentzed.com/writing/context-parallelism">Vincent Zhong · How GPUs Share a Long Context During LLM Inference</a>。先学 <a href="phase-p2.html">P2 的 KV Cache</a>。把「分什么」「每层要传什么」「哪项指标可能改善」分开看：</p>
+<ul>
+  <li><strong>Prefill</strong>：按 token 分摊查询计算。文中的 SGLang 全量聚合路径在层内用 all-gather 收齐所需 KV；不能据查询分块就声称每卡缓存也同比分摊。等长的前后段在因果注意力下不等重，zigzag 用早晚块配对。<a href="https://github.com/sgl-project/sglang/blob/main/docs/cookbook/autoregressive/GLM/GLM-5.3.mdx">官方 GLM Cookbook</a>也提醒额外通信可能拖慢短请求。</li>
+  <li><strong>Decode</strong>：在<a href="https://github.com/sgl-project/sglang/blob/main/docs/docs/advanced_features/dcp.mdx">文档描述的 MLA 路径</a>里，把同一请求的 KV 沿 token 维分片，各卡算局部结果，再用 log-sum-exp 合并。DP Attention 分的是请求；DCP 分的是单条请求的缓存，不是训练时的序列并行。</li>
+</ul>
+<details><summary>10 分钟离线验收：为什么不像平均两个 GPU 的输出那么简单？</summary>
+  <p>一个查询，各卡分别给出局部加权输出 0 和 10，未归一化权重和之比为 1:3。先猜直接平均与全局 softmax 的结果，再跑标准库教具。两块合在一起算作参考，并统一把 logits 加 1000，观察结果是否仍一致。</p>
+  <pre><code>from math import exp, log, isclose
+
+def local_attention(scores, values):
+    peak = max(scores)
+    weights = [exp(s - peak) for s in scores]
+    mass = sum(weights)
+    out = sum(w * v for w, v in zip(weights, values)) / mass
+    return out, peak + log(mass)  # output, log-sum-exp (LSE)
+
+def merge(parts):
+    # 用同一个最大 LSE 平移各分片的权重，避免指数溢出。
+    peak = max(lse for _, lse in parts)
+    weights = [exp(lse - peak) for _, lse in parts]
+    return sum(w * out for w, (out, _) in zip(weights, parts)) / sum(weights)
+
+for shift in (0.0, 1000.0):
+    a, b = [shift, shift], [shift + log(3)] * 2
+    parts = [local_attention(a, [0, 0]), local_attention(b, [10, 10])]
+    global_out, _ = local_attention(a + b, [0, 0, 10, 10])
+    naive = sum(out for out, _ in parts) / 2
+    assert naive == 5
+    assert isclose(merge(parts), 7.5) and isclose(merge(parts), global_out)
+print(&quot;直接平均=5；按 LSE 合并=7.5，与未分片的参考计算一致。&quot;)
+</code></pre>
+  <p>这里验证单查询的数值合并，不测 GPU 通信、延迟或模型支持。实际评测要固定模型、硬件、并发及输入/输出长度，分别看 TTFT、TPOT 和缓存占用。原文的案例数字不是跨模型或跨版本保证。</p>
+</details>
+
+
+<h3 id="inference-engineering-roadmap">推理工程路线图：从能跑到能运营</h3>
+<p>这份 <a href="https://x.com/szw666888/status/2134316149366247780">36 项 LLM 推理工程清单</a>不作为 36 个孤立任务，而作为 P5 的阶段路线。先把指标和机制做成可测实验，再把 GPU、集群和多提供商能力放到后面。</p>
+<ol>
+  <li><strong>引擎与调度：</strong>vLLM、SGLang、PagedAttention、continuous batching、chunked prefill、请求队列；分别测 TTFT 与 TPOT，并区分 prefill/decode 瓶颈。</li>
+  <li><strong>缓存与长上下文：</strong>KV 驱逐/压缩/卸载、自动前缀缓存、语义缓存。先证明命中率、质量和成本，再讨论缓存策略。</li>
+  <li><strong>解码与结构化输出：</strong>推测解码、draft model/EAGLE、guided decoding 和 JSON Schema；测接受率、吞吐和格式正确率。</li>
+  <li><strong>量化与适配：</strong>FP8/FP4/INT4、AWQ/GPTQ，以及同一基座的 LoRA 热切换；固定任务同时记录显存、延迟和质量。</li>
+  <li><strong>并行与硬件：</strong>张量/流水线/专家/上下文并行、FlashAttention/FlashInfer、Nsight、NVLink/PCIe 和内存带宽；无 GPU 先做通信与容量推理。</li>
+  <li><strong>路由、可靠性与成本：</strong>按成本/延迟/难度路由，多提供商 fallback，token 预算/限流，冷启动、spot 故障转移、多区域和单位经济。</li>
+  <li><strong>可观测性与生产化：</strong>并发压测、token 吞吐/错误/成本、Kubernetes GPU 扩缩、Ray Serve/NVIDIA Dynamo、Prometheus/Grafana/OpenTelemetry、自动回归与 prompt-injection 护栏。</li>
+  <li><strong>本地与持续验证：</strong>llama.cpp/GGUF/ONNX/TensorRT-LLM/WebLLM，Ollama/LM Studio/LiteLLM；公开 benchmark、读论文、反向阅读引擎并持续记录真实延迟和成本。</li>
+</ol>
+<p><strong>推荐顺序：</strong>先完成现有 vLLM benchmark、nano-vLLM 源码题和 Context Parallelism 数值题；然后做缓存/解码/量化的单变量对照；最后再进入多 GPU、Kubernetes 与多供应商。清单中的“1000+ 并发”“真实 H100/H200/B200 每美元吞吐”是生产级选修，不是入门门槛。</p>
+<ul>
+<li><a href="https://cookbook.openai.com/articles/gpt-oss/run-vllm">OpenAI：How to run gpt-oss with vLLM</a>：服务启动和可复现入口。</li>
+<li><a href="https://www.uber.com/blog/scaling-ai-ml-infrastructure-at-uber/">Uber：Scaling AI/ML Infrastructure</a>：从硬件到平台的工程视角。</li>
+<li><a href="https://engineering.fb.com/2025/10/17/ai-research/scaling-llm-inference-innovations-tensor-parallelism-context-parallelism-expert-parallelism/">Meta：Scaling LLM Inference</a>：TP/CP/EP 取舍。</li>
+<li><a href="https://openai.com/index/unrolling-the-codex-agent-loop/">OpenAI：Unrolling the Codex agent loop</a> 与 <a href="https://openai.com/index/unlocking-the-codex-harness/">Unlocking the Codex harness</a>：主要交叉到 agent-course，P5 只借鉴连接、缓存和工具调用测量。</li>
+</ul>
+<details><summary>10 分钟路线验收：先优化哪一个指标？</summary>
+<p>给定同一模型的两次压测：A 的 TTFT 较低但 TPOT 较高；B 的 TTFT 较高但 TPOT 较低。先按交互目标选择聊天、批处理或代码补全，再写出需要固定的输入长度、输出长度、并发、缓存状态和版本。不能用单一平均延迟宣布“更快”。</p>
+<details><summary>参考答案</summary><p>交互聊天通常先看 TTFT 和 P95 TPOT，批处理更关心总吞吐，代码补全还要看首 token 预算。必须固定模型/量化/硬件/并发/输入输出长度/缓存冷热状态，并报告 P50/P95、TTFT、TPOT、输出吞吐和错误率；否则 A/B 不可比。</p></details>
+</details>

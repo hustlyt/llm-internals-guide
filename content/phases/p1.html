@@ -18,3 +18,5 @@
     <p><a href="https://outcomeschool.com/blog/math-behind-rope-rotary-position-embedding">RoPE</a>：从二维旋转开始，画出旋转发生在 Q、K 上的位置，再对比 GPT 的绝对位置嵌入。自测：在固定 Q/K 向量与旋转频率下，把两个位置一起右移一格，验证旋转后的点积不变。接着去 <a href="phase-p2.html">P2</a> 看真实实现怎样处理解码的位置下标与缓存。</p>
   </li>
 </ul>
+<h3 id="udl-self-attention">手算之后：用 Prince 的 Notebook 对拍</h3>
+<p>打开<a href="https://github.com/udlbook/udlbook/blob/7dee034fd2e82349eba6cf1366d1058d335e31a3/Notebooks/Chap12/12_1_Self_Attention.ipynb">第 12.1 节 Self-attention Notebook</a>，把上面三 token 的手算例子带过去。不依赖 Notebook 是否默认因果遮罩：明确对未来位置先屏蔽再归一化，分别核对分数、权重与加权 V。完成后再去 <a href="phase-p2.html">P2</a> 看同样的 K/V 为什么能缓存。</p>

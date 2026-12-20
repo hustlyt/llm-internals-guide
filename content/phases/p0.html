@@ -7,6 +7,14 @@
 <ul>
   <li>micrograd 前的可选热身：<a href="https://mlu-explain.github.io/neural-networks/">MLU-Explain · 神经网络</a>。顺着图从输入走到输出：对一个神经元，先写出加权求和与偏置，再标出激活函数；读 micrograd 时，把这三步和计算图对应起来。</li>
   <li><a href="https://github.com/microsoft/generative-ai-for-beginners">Microsoft Gen AI for Beginners</a> 第 1–3 课：Gen AI 基本概念和 NLP 历史脉络</li>
+  <li id="prompt-examples-vs-weights"><a href="https://x.com/i/article/2131674325745037312">How Language Models Actually Work</a>（英文入门选读）：先读第 2 节和第 5 节。给同一个模型换提示，只改它收到的上下文，不更新权重；更低的困惑度说明在可比设置下给测试文本分配了更高的平均预测概率，不保证工单分类更准。对照 <a href="https://arxiv.org/abs/2005.14165">GPT-3 原论文</a>与 <a href="https://huggingface.co/docs/transformers/en/perplexity">Transformers 困惑度文档</a>。
+    <details><summary>10 分钟选做：提示里的两条示例，改善了分类还是输出格式？</summary>
+      <p>固定模型版本和采样设置，每条工单用新会话。两组都用同一个任务说明：把工单归为 network（网络解析/连接）、storage（挂载/卷绑定）或 workload（进程/容器故障）；只输出一个 JSON 对象，唯一字段为 <code>label</code>，值须来自这三个标签。A 组没有示例；B 组在工单之前增加两条：<code>域名解析返回 NXDOMAIN → {"label":"network"}</code>，<code>PVC 等待绑定 → {"label":"storage"}</code>。不要把测试工单放进示例。</p>
+      <p>按同一顺序测试三条虚构工单：① 服务域名查不到地址；② Pod 启动时挂载卷失败；③ 容器因超出内存限制被终止。两组各三次，保留六条原始响应。</p>
+      <p>分别计分：<strong>标签正确</strong>看输出是否明确指向标准类别，包括能明确读出的非 JSON 答案；<strong>格式合格</strong>要求整条原始输出可解析为只有 <code>label</code> 的 JSON 对象，且标签在允许列表。若两者都必须满足，再报告联合通过数。</p>
+      <details><summary>标准答案与判分例子</summary><p>① network；② storage；③ workload。对工单①，<code>network</code> 标签对但格式错；<code>{"label":"storage"}</code> 格式对但标签错；<code>{"label":"network"}</code> 两项都对。比较 A/B 两列计数。三条是教学样本，不用于断言 few-shot 总能提升效果；实测之前不预判哪组赢。</p></details>
+    </details>
+  </li>
   <li>3Blue1Brown 线性代数本质系列（YouTube）——只想补矩阵乘法和特征向量直觉</li>
   <li><a href="https://exacity.github.io/deeplearningbook-chinese/">Goodfellow 等《深度学习》中文版</a>：按需查阅，不必通读，也不替代 micrograd 和 PyTorch 练习。
     <ul>
@@ -18,3 +26,6 @@
     <p><a href="https://github.com/exacity/deeplearningbook-chinese">译者仓库</a>说明中文 PDF 为早期版本，网页版缺部分图；公式和图表可对照<a href="https://www.deeplearningbook.org/">免费英文原版</a>。本书用于补基础，不作 Transformer 专门教材。</p>
   </li>
 </ul>
+
+<h3 id="udl-initialization">做完 micrograd 后选做：深层网络怎样初始化</h3>
+<p>用 Simon J. D. Prince 的<a href="https://udlbook.github.io/udlbook/">《Understanding Deep Learning》作者配套站</a>读第 7 章，打开<a href="https://github.com/udlbook/udlbook/blob/7dee034fd2e82349eba6cf1366d1058d335e31a3/Notebooks/Chap07/7_3_Initialization.ipynb">Notebook 7.3：Initialization</a>。固定输入、层数、宽度与激活函数，只改初始权重的尺度，比较深浅层激活的量级。先预测尺度过大或过小会发生什么，再看图。Goodfellow 中文版继续用来查概念，不必两本书从头通读。</p>
