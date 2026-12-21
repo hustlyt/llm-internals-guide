@@ -70,6 +70,7 @@ print(&quot;直接平均=5；按 LSE 合并=7.5，与未分片的参考计算一
   <li><strong>本地与持续验证：</strong>llama.cpp/GGUF/ONNX/TensorRT-LLM/WebLLM，Ollama/LM Studio/LiteLLM；公开 benchmark、读论文、反向阅读引擎并持续记录真实延迟和成本。</li>
 </ol>
 <p><strong>推荐顺序：</strong>先完成现有 vLLM benchmark、nano-vLLM 源码题和 Context Parallelism 数值题；然后做缓存/解码/量化的单变量对照；最后再进入多 GPU、Kubernetes 与多供应商。清单中的“1000+ 并发”“真实 H100/H200/B200 每美元吞吐”是生产级选修，不是入门门槛。</p>
+<p><strong>基准记录契约：</strong>每次实验先写清“指标定义、测量点、缓存状态和推测解码状态”。主报告使用客户端观测的 P50/P95 TTFT、TPOT、流式 ITL、端到端延迟和输出吞吐，并记录错误率；服务端的 queue/prefill/decode 时间、KV-cache 使用量及 running/waiting/swapped 数量只作为诊断指标。流式一次 chunk 可能携带多个 token，因此 ITL 不一定等于 TPOT；启用 speculative decoding 时，单独记录 draft/accept 配置、接受率和 chunk 行为，不能把两者混成一个“每 token 延迟”。不比较缓存模式时要显式清缓存或重启服务。</p>
 <ul>
 <li><a href="https://cookbook.openai.com/articles/gpt-oss/run-vllm">OpenAI：How to run gpt-oss with vLLM</a>：服务启动和可复现入口。</li>
 <li><a href="https://www.uber.com/blog/scaling-ai-ml-infrastructure-at-uber/">Uber：Scaling AI/ML Infrastructure</a>：从硬件到平台的工程视角。</li>
